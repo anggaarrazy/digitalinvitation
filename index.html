@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Undangan Pernikahan</title>
+  <meta name="description" content="Undangan pernikahan digital">
+  <meta property="og:title" content="Undangan Pernikahan">
+  <meta property="og:description" content="Sepucuk surat cinta untuk Anda">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Mrs+Saint+Delafield&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="config.js"></script>
+</head>
+<body class="is-locked">
+
+  <!-- ============ AMPLOP ============ -->
+  <section id="cover" class="cover linen" aria-label="Amplop undangan">
+    <p class="eyebrow">A LOVE LETTER FROM</p>
+    <h1 class="script cover__names" data-bind="pasangan"></h1>
+
+    <div class="envelope" id="envelope">
+      <img class="envelope__back" data-asset="back.webp" alt="">
+      <div class="envelope__card linen">
+        <div class="photo-slot" data-photo="sampul"><span>Foto pasangan</span></div>
+        <p class="envelope__date" data-bind="tanggalPendek"></p>
+        <p class="script envelope__names" data-bind="pasangan"></p>
+      </div>
+      <img class="envelope__front" data-asset="front.webp" alt="">
+      <div class="envelope__flap">
+        <img class="flap__outer" data-asset="flap.webp" alt="">
+        <img class="flap__inner" data-asset="flap_inner.webp" alt="">
+      </div>
+      <img class="envelope__sprig" src="assets/common/sprig.webp" alt="">
+      <button class="seal" id="seal" type="button" aria-label="Buka segel dan amplop">
+        <img data-asset="seal.webp" alt="">
+        <span class="script" data-bind="monogram"></span>
+      </button>
+    </div>
+
+    <div class="guest-tag linen">
+      <p class="guest-tag__label">Kepada Yth.</p>
+      <p class="guest-tag__name" id="guestName">Tamu Undangan</p>
+    </div>
+
+    <p class="cover__hint" id="hint">Sentuh segel untuk membuka surat</p>
+    <button class="btn btn--solid cover__cta" id="openInvite" type="button" hidden>BACA UNDANGAN</button>
+  </section>
+
+  <!-- ============ ISI UNDANGAN ============ -->
+  <main id="invite" class="invite linen" hidden>
+
+    <article class="lace-card reveal">
+      <img class="lace-card__bg" data-asset="card.webp" alt="">
+      <div class="lace-card__body">
+        <p class="italic soft" data-bind="kalimatPembuka"></p>
+        <div class="arch">
+          <div class="photo-slot arch__photo" data-photo="utama"><span>Foto</span></div>
+        </div>
+        <div class="couple">
+          <h2 class="script couple__name" data-bind="wanita.namaLengkap"></h2>
+          <p class="couple__parents" data-bind="wanita.orangTua"></p>
+          <p class="italic couple__amp">&amp;</p>
+          <h2 class="script couple__name" data-bind="pria.namaLengkap"></h2>
+          <p class="couple__parents" data-bind="pria.orangTua"></p>
+        </div>
+        <div class="date-row">
+          <span class="date-row__side" data-bind="hari"></span>
+          <span class="date-row__day" data-bind="tanggal"></span>
+          <span class="date-row__side" data-bind="bulan"></span>
+        </div>
+        <p class="date-row__year" data-bind="tahun"></p>
+        <p class="italic" data-bind="tempatUtama"></p>
+      </div>
+    </article>
+
+    <section class="countdown reveal" aria-label="Hitung mundur">
+      <p class="eyebrow">MENUJU HARI BAHAGIA</p>
+      <div class="countdown__row">
+        <div><strong id="cdDays">0</strong><span>HARI</span></div>
+        <div><strong id="cdHours">00</strong><span>JAM</span></div>
+        <div><strong id="cdMins">00</strong><span>MENIT</span></div>
+        <div><strong id="cdSecs">00</strong><span>DETIK</span></div>
+      </div>
+    </section>
+
+    <section class="prints reveal" aria-label="Foto momen">
+      <figure class="print print--left">
+        <div class="photo-slot" data-photo="momen1"><span>Foto momen</span></div>
+      </figure>
+      <figure class="print print--right">
+        <div class="photo-slot" data-photo="momen2"><span>Foto / video</span></div>
+      </figure>
+      <img class="tape tape--left" data-asset="tape.webp" alt="">
+      <img class="tape tape--right" data-asset="tape.webp" alt="">
+      <p class="script prints__caption" data-bind="keteranganFoto"></p>
+    </section>
+
+    <section class="paper-card reveal" aria-label="Rangkaian acara">
+      <p class="eyebrow">RANGKAIAN ACARA</p>
+      <div class="events" id="events"></div>
+      <p class="italic soft" data-bind="dressCode"></p>
+      <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="btn-row">
+        <a class="btn" id="mapsLink" target="_blank" rel="noopener">PETUNJUK LOKASI</a>
+        <a class="btn" id="calLink" target="_blank" rel="noopener">SIMPAN TANGGAL</a>
+      </div>
+    </section>
+
+    <section class="paper-card reveal" aria-label="RSVP">
+      <p class="eyebrow">RSVP</p>
+      <p class="italic soft">Kabari kami sebelum <span data-bind="batasRSVP"></span></p>
+      <form id="rsvpForm" class="rsvp" novalidate>
+        <label>Nama
+          <input type="text" id="rsvpName" placeholder="Nama sesuai undangan" required>
+        </label>
+        <fieldset class="choice">
+          <legend class="sr-only">Kehadiran</legend>
+          <label><input type="radio" name="hadir" value="Dengan senang hati hadir" checked><span>Dengan senang hati hadir</span></label>
+          <label><input type="radio" name="hadir" value="Mohon maaf, berhalangan"><span>Berhalangan</span></label>
+        </fieldset>
+        <label>Jumlah tamu
+          <select id="rsvpCount">
+            <option>1 orang</option><option selected>2 orang</option>
+          </select>
+        </label>
+        <label>Ucapan &amp; doa (opsional)
+          <textarea id="rsvpMsg" rows="3" placeholder="Tulis ucapan untuk kedua mempelai"></textarea>
+        </label>
+        <button class="btn btn--solid" type="submit">KIRIM LEWAT WHATSAPP</button>
+      </form>
+    </section>
+
+    <section class="paper-card reveal" id="giftSection" aria-label="Tanda kasih">
+      <p class="eyebrow">TANDA KASIH</p>
+      <p class="italic soft">Doa dan kehadiran Anda adalah hadiah terindah. Bila ingin memberi tanda kasih:</p>
+      <div id="accounts"></div>
+    </section>
+
+    <footer class="closing reveal">
+      <div class="seal seal--small" aria-hidden="true">
+        <img data-asset="seal.webp" alt="">
+        <span class="script" data-bind="monogram"></span>
+      </div>
+      <p class="italic soft" data-bind="kalimatPenutup"></p>
+      <p class="eyebrow">KAMI YANG BERBAHAGIA</p>
+      <p class="script closing__names" data-bind="pasangan"></p>
+    </footer>
+  </main>
+
+  <button class="music" id="musicBtn" type="button" aria-label="Putar atau jeda musik" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+  </button>
+  <audio id="bgm" loop preload="none"></audio>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

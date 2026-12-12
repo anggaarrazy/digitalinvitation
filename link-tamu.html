@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Pembuat Link Tamu</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #F4F1EA; color: #2F3326; }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    p { margin: 0 0 16px; color: #5A5E4C; line-height: 1.5; }
+    label { display: block; font-size: 13px; margin: 14px 0 6px; }
+    textarea, input { width: 100%; box-sizing: border-box; font: 14px system-ui, sans-serif; padding: 10px 12px; border: 1px solid #C9C2AE; border-radius: 8px; background: #fff; }
+    button { margin-top: 14px; padding: 12px 18px; border: 0; border-radius: 999px; background: #55603D; color: #fff; font-size: 14px; cursor: pointer; }
+    ul { list-style: none; padding: 0; margin: 20px 0 0; }
+    li { background: #fff; border: 1px solid #E2DCCB; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+    li span { flex: 1; font-size: 13px; word-break: break-all; }
+    li b { display: block; font-size: 14px; margin-bottom: 2px; }
+    li button { margin: 0; padding: 8px 12px; font-size: 12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Pembuat Link Tamu</h1>
+  <p>Tulis satu nama per baris. Setiap tamu mendapat link undangan dengan namanya sendiri di amplop.</p>
+  <label for="base">Alamat undangan</label>
+  <input id="base" type="url">
+  <label for="names">Daftar nama tamu</label>
+  <textarea id="names" rows="8" placeholder="Budi Santoso&#10;Keluarga Bpk. Hendra&#10;Sinta &amp; Partner"></textarea>
+  <button id="go" type="button">Buat link</button>
+  <ul id="out"></ul>
+</main>
+<script>
+  var base = document.getElementById("base");
+  base.value = location.href.replace(/link-tamu\.html.*$/, "");
+  document.getElementById("go").addEventListener("click", function () {
+    var out = document.getElementById("out");
+    out.innerHTML = "";
+    document.getElementById("names").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (name) {
+      var url = base.value.replace(/\/?$/, "/") + "?to=" + encodeURIComponent(name).replace(/%20/g, "+");
+      var li = document.createElement("li");
+      var span = document.createElement("span");
+      var b = document.createElement("b"); b.textContent = name;
+      span.append(b, document.createTextNode(url));
+      var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "Salin";
+      btn.addEventListener("click", function () {
+        navigator.clipboard.writeText(url).then(function () { btn.textContent = "Tersalin"; });
+      });
+      li.append(span, btn);
+      out.appendChild(li);
+    });
+  });
+</script>
+</body>
+</html>
